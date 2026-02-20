@@ -1,0 +1,15 @@
+from binance.client import Client
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+API_KEY = os.getenv("API_KEY")
+API_SECRET = os.getenv("API_SECRET")
+
+# connect to testnet
+client = Client(API_KEY, API_SECRET)
+client.FUTURES_URL = "https://testnet.binancefuture.com/fapi"
+
+def get_client():
+    return client
